@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Gift</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: sans-serif; }
+        canvas { position: absolute; top: 0; left: 0; }
+        
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100; background: rgba(0,0,0,0.8); color: white;
+        }
+
+        #start-btn {
+            padding: 20px 40px; font-size: 24px; cursor: pointer;
+            background: #ff1493; border: none; border-radius: 50px;
+            color: white; box-shadow: 0 0 20px #ff1493; font-weight: bold;
+        }
+
+        #text-display {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #ff69b4; font-size: 12vw; font-weight: 900;
+            text-shadow: 0 0 20px #ff1493; z-index: 10; display: none; text-align: center;
+        }
+
+        #cat-sticker {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 250px; display: none; z-index: 20;
+            animation: bounce 0.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes bounce { from { transform: translate(-50%, -50%); } to { transform: translate(-50%, -70%); } }
+    </style>
+</head>
+<body>
+
+    <div id="overlay"><button id="start-btn">CLICK TO START GIFT 🎁</button></div>
+    <div id="text-display">3</div>
+    <img id="cat-sticker" src="https://media.tenor.com/2863sAs_9mAAAAAi/cute-cat.gif">
+    <canvas id="matrix"></canvas>
+
+    <audio id="audio" src="https://www.mboxdrive.com/A%20Thousand%20Years.mp3"></audio>
+
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        const btn = document.getElementById('start-btn');
+        const overlay = document.getElementById('overlay');
+        const txt = document.getElementById('text-display');
+        const cat = document.getElementById('cat-sticker');
+        const audio = document.getElementById('audio');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Matrix Settings
+        const letters = "010101HAPPYBIRTHDAY010101";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ff1493";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const char = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+
+        let matrixInterval;
+        const sequence = ["3", "2", "1", "HAPPY", "BIRTHDAY", "TO", "YOU"];
+
+        btn.addEventListener('click', () => {
+            overlay.style.display = 'none
